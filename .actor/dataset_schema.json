@@ -1,0 +1,93 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "US Startup Funding & Corporate Signals",
+      "transformation": {
+        "fields": [
+          "priority_score",
+          "signal_tier",
+          "source",
+          "form_type",
+          "company_name",
+          "cik",
+          "state",
+          "industry",
+          "entity_category",
+          "round_stage_hint",
+          "total_offering_usd",
+          "amount_sold_usd",
+          "filing_date",
+          "item_codes",
+          "filing_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "priority_score": {
+            "label": "Score",
+            "format": "number"
+          },
+          "signal_tier": {
+            "label": "Tier",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "form_type": {
+            "label": "Form",
+            "format": "text"
+          },
+          "company_name": {
+            "label": "Entity Name",
+            "format": "text"
+          },
+          "cik": {
+            "label": "CIK",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "industry": {
+            "label": "Industry / SIC",
+            "format": "text"
+          },
+          "entity_category": {
+            "label": "Entity Category",
+            "format": "text"
+          },
+          "round_stage_hint": {
+            "label": "Round / Event Hint",
+            "format": "text"
+          },
+          "total_offering_usd": {
+            "label": "Total Offering (USD)",
+            "format": "number"
+          },
+          "amount_sold_usd": {
+            "label": "Amount Sold (USD)",
+            "format": "number"
+          },
+          "filing_date": {
+            "label": "Filing Date",
+            "format": "text"
+          },
+          "item_codes": {
+            "label": "Items / Exemptions",
+            "format": "array"
+          },
+          "filing_url": {
+            "label": "SEC EDGAR Filing",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "us-startup-funding-radar-mcp",
+  "title": "US Startup Funding (Form D) & Corporate Triggers (8-K) B2B Radar MCP",
+  "description": "Monitor newly filed SEC Form D startup fundings and Form 8-K corporate expansion, M&A, and leadership triggers via official SEC EDGAR EFTS and Submissions JSON APIs. Zero scraping, zero PII, B2B lead scoring, Markdown briefs, and MCP Server support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

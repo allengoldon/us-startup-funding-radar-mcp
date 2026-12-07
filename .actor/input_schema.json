@@ -1,0 +1,153 @@
+{
+  "title": "US Startup Funding (Form D) & Corporate Triggers (8-K) Radar Input",
+  "description": "Configure SEC EDGAR Form D and Form 8-K filters, state and industry targeting, enrichment depth, lookback window, and PPE budget controls for B2B sales, recruiting, and consulting intelligence.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Primary Search Query (Optional)",
+      "type": "string",
+      "description": "Optional search keyword or phrase (for example: AI, software, acquisition, credit facility). Applied server-side on Form 8-K full-text search and locally across enriched Form D entity metadata.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "AI"
+    },
+    "keywords": {
+      "title": "Industry / Signal Keywords",
+      "type": "array",
+      "description": "Optional OR-matched keywords evaluated against company names, Form D industry groups, SIC descriptions, securities types, and 8-K item descriptions.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "Technology",
+        "Software",
+        "Health Care"
+      ]
+    },
+    "sources": {
+      "title": "SEC EDGAR Filing Feeds",
+      "type": "array",
+      "description": "Official SEC EDGAR feeds to query. Supported values: sec_form_d (startup private placements) and sec_form_8k (material corporate events).",
+      "editor": "stringList",
+      "default": [
+        "sec_form_d",
+        "sec_form_8k"
+      ],
+      "prefill": [
+        "sec_form_d",
+        "sec_form_8k"
+      ]
+    },
+    "states": {
+      "title": "US State / Jurisdiction Filter (Optional)",
+      "type": "array",
+      "description": "Optional 2-letter US state codes or state names to target (for example: CA, NY, TX, MA). Leave empty for nationwide coverage.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "industries": {
+      "title": "Industry / SIC Filter (Optional)",
+      "type": "array",
+      "description": "Optional Form D industry groups or SIC keywords (for example: Technology, Biotechnology, Health Care, Software, Commercial). Leave empty for all industries.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "itemCodes8k": {
+      "title": "Form 8-K Item Codes (Optional)",
+      "type": "array",
+      "description": "Optional SEC Form 8-K item codes to focus on (for example: 1.01, 2.01, 2.03, 5.02). Leave empty to include all corporate event items.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "1.01",
+        "2.01",
+        "5.02"
+      ]
+    },
+    "minFundingUsd": {
+      "title": "Minimum Disclosed Funding / Offering (USD)",
+      "type": "integer",
+      "description": "Minimum disclosed total offering or amount sold in USD (0 disables the floor and keeps Form 8-K or undisclosed notices).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "excludePooledFunds": {
+      "title": "Exclude Pooled Investment Funds (Form D)",
+      "type": "boolean",
+      "description": "When enabled, excludes VC/PE/hedge pooled investment funds from Form D results to focus strictly on operating startups.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "includeAmendments": {
+      "title": "Include Amendment Filings (D/A and 8-K/A)",
+      "type": "boolean",
+      "description": "Include amended Form D/A and Form 8-K/A filings alongside initial Form D and Form 8-K submissions.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "enrichDetails": {
+      "title": "Enrich with Form D XML & SEC Submissions JSON",
+      "type": "boolean",
+      "description": "Fetch official Form D primary_doc.xml and data.sec.gov/submissions JSON for exact funding amounts, round type, SIC industry, and entity metadata (zero PII).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "lookbackDays": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Number of calendar days to look back for SEC EDGAR filings (1-90).",
+      "editor": "number",
+      "default": 7,
+      "prefill": 7,
+      "minimum": 1,
+      "maximum": 90
+    },
+    "maxPagesPerSource": {
+      "title": "Max EFTS Index Pages Per Source",
+      "type": "integer",
+      "description": "Maximum paginated EFTS index pages (100 filings per page) per source. Each page triggers one edgar-index-query PPE event.",
+      "editor": "number",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxEnrichments": {
+      "title": "Max Entity Detail Enrichments",
+      "type": "integer",
+      "description": "Maximum number of top candidate filings to enrich via official SEC Submissions JSON and Form D XML per run.",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxOutputItems": {
+      "title": "Max Output Signals",
+      "type": "integer",
+      "description": "Maximum number of ranked, deduplicated corporate signals to emit to the dataset.",
+      "editor": "number",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "userAgent": {
+      "title": "SEC EDGAR Compliant User-Agent (Optional)",
+      "type": "string",
+      "description": "Optional custom SEC-compliant User-Agent header in 'AppName/Version (contact@domain.com)' format.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

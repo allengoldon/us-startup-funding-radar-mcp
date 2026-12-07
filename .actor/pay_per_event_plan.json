@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a US Startup Funding & Corporate Triggers Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "edgar-index-query",
+      "title": "Official SEC EDGAR EFTS Index Query",
+      "description": "Charged per paginated official SEC EDGAR EFTS search-index API query (Form D or Form 8-K).",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "filing-enriched",
+      "title": "Enriched B2B Corporate Signal Emitted",
+      "description": "Charged per deduplicated, scored, zero-PII entity-level funding or corporate event signal emitted.",
+      "priceUsd": 0.004,
+      "priceMicroUsd": 4000
+    }
+  ]
+}
