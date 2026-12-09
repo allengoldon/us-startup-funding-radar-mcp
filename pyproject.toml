@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "us-startup-funding-radar-mcp"
+version = "0.1.0"
+description = "SEC EDGAR Form D startup funding and Form 8-K corporate trigger radar CLI and JSON-RPC 2.0 MCP server with Zero-PII filtering and Apify PPE support."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "sec-edgar", "form-d", "8-k", "startup-funding", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://apify.com/devpulse_labs/us-startup-funding-radar-mcp"
+Repository = "https://github.com/allengoldon/us-startup-funding-radar-mcp"
+
+[project.scripts]
+us-startup-funding-radar-mcp = "src.main:main"
+us-startup-funding-radar-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

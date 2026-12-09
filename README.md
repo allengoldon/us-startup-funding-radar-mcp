@@ -1,5 +1,7 @@
 # US Startup Funding (Form D) & Corporate Triggers (8-K) B2B Radar MCP
 
+**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/us-startup-funding-radar-mcp us-startup-funding-radar-mcp --mcp` *(run `--help` for CLI flags, or `pip install git+https://github.com/allengoldon/us-startup-funding-radar-mcp`)*
+
 Monitor newly filed **SEC Form D private startup fundings** (SAFEs, equity rounds, Seed/Series A+ placements) and **SEC Form 8-K corporate event triggers** (M&A acquisitions, C-suite leadership changes, material partnerships, debt/credit facilities) directly from official **SEC EDGAR EFTS, Submissions JSON, and Form D XML APIs**.
 
 Built for **B2B sales teams, enterprise account executives, executive recruiters, M&A/consulting firms, and AI agents** that need structured, deduplicated, zero-PII corporate lead intelligence without brittle scraping, API keys, or personal data risk.
@@ -138,4 +140,6 @@ python3 -B -m unittest discover -s tests -v
 - **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
 - **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
 - **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Full Ecosystem Hub:** Explore all 9 MCP servers, 4 Gumroad packs, and 5 zero-upload browser tools at [github.com/allengoldon](https://github.com/allengoldon).
+- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
+- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) *(Storefront rollout)* — 4 full B2B engineering kits + Unified Audit Runner + All-10 Live Apify MCP Enterprise Bridge.
+- **Full Ecosystem Hub:** Explore all 13 MCP servers, 9 Gumroad packs (7 live + 2 upcoming), and 7 zero-upload browser tools at [github.com/allengoldon](https://github.com/allengoldon).
