@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allengoldon/us-startup-funding-radar-mcp",
+  "title": "US Startup Funding (Form D) & 8-K Radar MCP",
+  "description": "Queries official SEC EDGAR Form D and 8-K filings for corporate funding signals with zero PII.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/devpulse_labs/us-startup-funding-radar-mcp",
+  "repository": {
+    "url": "https://github.com/allengoldon/us-startup-funding-radar-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?actors=devpulse_labs/us-startup-funding-radar-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> from apify.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
