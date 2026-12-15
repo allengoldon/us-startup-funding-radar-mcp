@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "US Startup Funding Form D & 8-K B2B Radar MCP",
+  "seoDescription": "Zero-config SEC EDGAR Form D startup funding and Form 8-K corporate trigger MCP for B2B leads, M&A, and C-suite changes using official APIs. No API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "LEAD_GENERATION",
+    "BUSINESS",
+    "AI"
+  ],
+  "readme": "../README.md"
 }
