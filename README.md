@@ -1,5 +1,7 @@
 # US Startup Funding (Form D) & Corporate Triggers (8-K) B2B Radar MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-us-startup-funding-radar-mcp-ead756a7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-us-startup-funding-radar-mcp-ead756a7)
+
 Monitor newly filed **SEC Form D private startup fundings** (SAFEs, equity rounds, Seed/Series A+ placements) and **SEC Form 8-K corporate event triggers** (M&A acquisitions, C-suite leadership changes, material partnerships, debt/credit facilities) directly from official **SEC EDGAR EFTS, Submissions JSON, and Form D XML APIs**.
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
