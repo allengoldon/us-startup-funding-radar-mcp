@@ -4,7 +4,7 @@ Monitor newly filed **SEC Form D private startup fundings** (SAFEs, equity round
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
 > - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/us-startup-funding-radar-mcp`)](https://apify.com/devpulse_labs/us-startup-funding-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp) · [GitHub Source](https://github.com/allengoldon/us-startup-funding-radar-mcp)
-> - **Need Ready-to-Use US SEC EDGAR, Form D/8-K & Federal Register Workflows?** → [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)
+> - **Need Ready-to-Use US SEC EDGAR, Form D/8-K & Federal Register Workflows?** → [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) · [**Live White-Label RegTech Brief Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
 > - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 > - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
