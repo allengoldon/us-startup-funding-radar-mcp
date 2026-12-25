@@ -1,16 +1,14 @@
 # US Startup Funding (Form D) & Corporate Triggers (8-K) B2B Radar MCP
 
-Monitor newly filed **SEC Form D private startup fundings** (SAFEs, equity rounds, Seed/Series A+ placements) and **SEC Form 8-K corporate event triggers** (M&A acquisitions, C-suite leadership changes, material partnerships, debt/credit facilities) directly from official **SEC EDGAR EFTS, Submissions JSON, and Form D XML APIs**.
+**Track newly filed SEC Form D startup fundings (SAFEs, Seed/Series A+ placements) and Form 8-K corporate triggers (M&A, C-suite changes, partnerships) directly from official SEC EDGAR EFTS, Submissions, and Form D XML APIs — zero scraping, zero PII, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/us-startup-funding-radar-mcp`)](https://apify.com/devpulse_labs/us-startup-funding-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp) · [GitHub Source](https://github.com/allengoldon/us-startup-funding-radar-mcp)
-> - **Need Ready-to-Use US SEC EDGAR, Form D/8-K & Federal Register Workflows?** → [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) · [**Live White-Label RegTech Brief Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label RegTech PDF & Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/us-startup-funding-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/us-startup-funding-radar-mcp) | [**Preview White-Label RegTech PDF (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)<br>[**Buy US Regulatory Kit ($49/$99)**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for **B2B sales teams, enterprise account executives, executive recruiters, M&A/consulting firms, and AI agents** that need structured, deduplicated, zero-PII corporate lead intelligence without brittle scraping, API keys, or personal data risk.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
-> **100% Non-Financial-Trading Scope:** Designed strictly for B2B commercial outreach, recruiting, and corporate development research. Provides zero trading signals, price targets, or investment recommendations.
+> **100% Non-Financial-Trading Scope:** Built strictly for B2B outbound sales, enterprise recruiting, and corporate development research. Provides zero trading signals, price targets, or investment advice.
 
 ---
 
@@ -45,76 +43,26 @@ Sample `FUNDING_RADAR_BRIEF.md` Top Ranked Corporate Signals:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **100% Official SEC EDGAR APIs (Zero API Keys, Zero Scraping):**
-  - **SEC EDGAR Full-Text Search (EFTS):** `https://efts.sec.gov/LATEST/search-index`
-  - **SEC EDGAR Submissions JSON:** `https://data.sec.gov/submissions/CIK{cik10}.json`
-  - **SEC EDGAR Form D XML Archive:** `https://www.sec.gov/Archives/edgar/data/{cik}/{adsh}/primary_doc.xml`
-- **SEC Fair-Access Compliant:** Sends a configurable SEC-compliant `User-Agent` header (`AppName/Version (contact@domain)`) and enforces built-in request throttling (`<= 10 req/s` fair access rate).
-- **Entity-Level Funding & Operating Startup Detection:** Extracts `total_offering_usd`, `amount_sold_usd`, `amount_remaining_usd`, `securities_offered` (e.g., `SAFE`, `Equity`, `Debt`), `industry`, `year_of_inc`, `exemptions` (`Rule 506(b)`, `Rule 506(c)`, `Rule 504`), and separates **operating startups** from **pooled investment funds** (`excludePooledFunds`).
-- **8-K Corporate Event Decoder:** Automatically maps SEC Form 8-K item codes (`1.01` Material Agreement, `2.01` Acquisition/Disposition, `2.03` Debt Facility, `5.02` C-Suite/Director Change, `3.02` Equity Placement) into actionable B2B trigger categories.
-- **Zero-PII Compliance by Design:** Extracts corporate entity metadata only. Form D `relatedPersonsList`, `signatureBlock`, `salesCompensationList`, personal names, residential/street addresses, ZIP codes, EINs, and phone numbers are strictly excluded, and free-text notes are scrubbed for emails and phone numbers.
-- **SSRF-Hardened Networking:** Enforces HTTPS-only connections to `efts.sec.gov`, `data.sec.gov`, and `www.sec.gov`, blocks private/loopback/link-local/IMDS IP resolutions, validates redirects, and caps response sizes.
-- **Exact Micro-USD PPE Ledger:** Supports Apify Pay-Per-Event (PPE) billing with `math.isfinite()` protection for Unlimited runs and graceful soft-stopping under finite budget caps.
+No third-party dependencies required for local CLI or MCP mode (Python 3.9+ standard library only).
 
----
-
-## Pay-Per-Event (PPE) Pricing
-
-| Event Name | Description | Unit Price (USD) |
-| --- | --- | ---: |
-| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
-| `edgar-index-query` | Charged per official SEC EDGAR EFTS index page queried | `$0.010` |
-| `filing-enriched` | Charged per deduplicated, scored corporate signal emitted | `$0.004` |
-
-Example run (2 sources × 1 EFTS index page = 2 API index queries, 20 enriched corporate signals): `$0.005 + 2 × $0.010 + 20 × $0.004 = $0.105`.
-
----
-
-## Input Configuration
-
-| Field | Type | Default | Description |
-| --- | --- | --- | --- |
-| `query` | string | `""` | Optional search keyword (applied server-side on Form 8-K full-text search and locally across enriched Form D metadata). |
-| `keywords` | stringList | `[]` | Optional OR-matched keywords across entity names, industries, securities, and 8-K item descriptions. |
-| `sources` | stringList | `["sec_form_d", "sec_form_8k"]` | Official SEC feeds to query (`sec_form_d`, `sec_form_8k`). |
-| `states` | stringList | `[]` | Optional US state filter (e.g., `["CA", "NY", "TX"]` or `["California"]`). |
-| `industries` | stringList | `[]` | Optional Form D industry group or SIC keywords (e.g., `["Technology", "Biotechnology"]`). |
-| `itemCodes8k` | stringList | `[]` | Optional SEC Form 8-K item codes (e.g., `["1.01", "2.01", "5.02"]`). |
-| `minFundingUsd` | integer | `0` | Minimum disclosed offering or amount sold in USD (`0` disables floor). |
-| `excludePooledFunds` | boolean | `false` | Exclude VC/PE/hedge pooled investment funds to focus strictly on operating startups. |
-| `includeAmendments` | boolean | `false` | Include `D/A` and `8-K/A` amendment filings alongside initial submissions. |
-| `enrichDetails` | boolean | `true` | Fetch Form D `primary_doc.xml` and `data.sec.gov/submissions` JSON for rich metadata. |
-| `lookbackDays` | integer | `7` | Lookback window in calendar days (`1`–`90`). |
-| `maxPagesPerSource` | integer | `1` | Maximum EFTS index pages (100 hits/page) per source (`1`–`5`). |
-| `maxEnrichments` | integer | `25` | Maximum candidate filings to enrich via Form D XML / Submissions JSON (`1`–`100`). |
-| `maxOutputItems` | integer | `20` | Maximum ranked corporate signals emitted (`1`–`200`). |
-| `userAgent` | string | `""` | Optional custom SEC-compliant `User-Agent` header (`App/Ver (contact@domain)`). |
-| `maxBudgetCents` | integer | `0` | Optional soft budget cap in USD cents (`0` inherits Apify spending limit). |
-
----
-
-## Output Artifacts
-
-1. **Dataset (`items`):** Ranked, deduplicated corporate signal objects containing `priority_score`, `signal_tier`, `source`, `form_type`, `company_name`, `cik`, `accession_number`, `entity_category`, `is_pooled_fund`, `state`, `city`, `industry`, `sic_code`, `total_offering_usd`, `amount_sold_usd`, `securities_offered`, `exemptions`, `round_stage_hint`, `item_codes`, `item_descriptions`, `trigger_categories`, `filing_date`, and `filing_url`.
-2. **Key-Value Store `OUTPUT`:** Full JSON execution report with per-source telemetry, enrichment counts, deduplication metrics, PPE billing breakdown, and returned signals.
-3. **Key-Value Store `FUNDING_RADAR_BRIEF.md`:** Executive Markdown B2B brief with source coverage table, ranked signals table, and top-10 lead intelligence cards.
-
----
-
-## Local CLI Usage
-
-No third-party dependencies are required for local CLI or MCP mode (Python 3.9+ standard library only).
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-# Scan recent SEC Form D operating startups and Form 8-K triggers (JSON output)
-python3 -B -m src.main --exclude-pooled-funds --max-output-items 10
+# Scan newly funded CA/NY operating startups raising >= $1M via uvx
+uvx --from git+https://github.com/allengoldon/us-startup-funding-radar-mcp \
+  us-startup-funding-radar-mcp \
+  --sources sec_form_d \
+  --states "CA,NY" \
+  --exclude-pooled-funds \
+  --min-funding-usd 1000000 \
+  --format markdown
 
-# Target California & New York technology startups raising >= $1M and export Markdown brief
+# Local CLI run exporting JSON + FUNDING_RADAR_BRIEF.md
 python3 -B -m src.main \
   --sources sec_form_d \
-  --states CA,NY \
+  --states "CA,NY" \
   --industries Technology \
   --min-funding-usd 1000000 \
   --exclude-pooled-funds \
@@ -124,40 +72,99 @@ python3 -B -m src.main \
   --output-md ./out/FUNDING_RADAR_BRIEF.md
 ```
 
----
-
-## MCP Server Integration (JSON-RPC 2.0 over stdio)
-
-Start the MCP server directly:
-
-```bash
-python3 -B -m src.main --mcp
-```
-
-Example MCP client configuration (Claude Desktop / Cursor / Windsurf):
+### 2. VS Code (`.vscode/mcp.json`)
 
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "us-startup-funding-radar": {
-      "command": "python3",
-      "args": ["-B", "-m", "src.main", "--mcp"],
-      "cwd": "/path/to/us-startup-funding-radar-mcp"
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/us-startup-funding-radar-mcp",
+        "us-startup-funding-radar-mcp",
+        "--mcp"
+      ]
     }
   }
 }
 ```
 
-### Exposed MCP Tools
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
-- `search_us_funding_signals`: Queries SEC EDGAR Form D + Form 8-K feeds with entity-level enrichment, deduplication, B2B lead scoring, and PPE ledger telemetry.
-- `get_funding_radar_brief`: Returns an executive Markdown B2B intelligence brief ready for CRM, Slack, or outbound account planning.
-- `list_supported_sources`: Returns official SEC EDGAR endpoint catalog, Form 8-K item reference, and zero-PII policy.
+```json
+{
+  "mcpServers": {
+    "us-startup-funding-radar": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/us-startup-funding-radar-mcp",
+        "us-startup-funding-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
 
-### Exposed MCP Resources
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
 
-- `funding-radar://sources`: JSON catalog of supported official SEC EDGAR APIs.
-- `funding-radar://pricing`: JSON Pay-Per-Event pricing schedule.
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/us-startup-funding-radar-mcp`](https://apify.com/devpulse_labs/us-startup-funding-radar-mcp)
+
+---
+
+## Free CLI/MCP vs. Commercial White-Label Kit ($49–$99 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [US Regulatory Intelligence Kit ($49 Solo / $99 Team)](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live SEC Form D private placements & Form 8-K corporate trigger JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **White-label print/PDF US Regulatory & Corporate Intelligence Dossier** ([Live Preview](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)) | — | ✅ | ✅ |
+| **Automated SEC EDGAR Form D/8-K/13F + Federal Register Alert Pipelines** | — | ✅ | ✅ |
+| **CRM/Outbound Enrichment Templates + Apify MCP Bridge Scripts** | — | ✅ | ✅ |
+| **All 10+ RegTech, DevSecOps, AI FinOps, GEO/SEO & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Zero SaaS lock-in)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Key Capabilities
+
+- **100% Official SEC EDGAR APIs (Zero API Keys, Zero Scraping):**
+  - **SEC EDGAR Full-Text Search (EFTS):** `https://efts.sec.gov/LATEST/search-index`
+  - **SEC EDGAR Submissions JSON:** `https://data.sec.gov/submissions/CIK{cik10}.json`
+  - **SEC EDGAR Form D XML Archive:** `https://www.sec.gov/Archives/edgar/data/{cik}/{adsh}/primary_doc.xml`
+- **Operating Startup Filtering & 8-K Event Decoder:** Extracts `total_offering_usd`, `amount_sold_usd`, `securities_offered` (`SAFE`, `Equity`, `Debt`), `industry`, `exemptions` (`Rule 506(b)`/`506(c)`), filters out VC/PE pooled investment funds (`--exclude-pooled-funds`), and decodes 8-K item codes (`1.01`, `2.01`, `2.03`, `5.02`, `3.02`) into B2B trigger categories.
+- **Zero-PII, XXE-Safe & SSRF-Hardened:** Excludes Form D `relatedPersonsList`, `signatureBlock`, personal names, residential addresses, ZIP codes, EINs, and phone numbers; rejects XML `DOCTYPE`/`ENTITY`; restricts HTTPS strictly to `efts.sec.gov`, `data.sec.gov`, and `www.sec.gov` with `<= 10 req/s` SEC Fair Access throttling.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Configuration
+
+| Event Name | Description | Unit Price (USD) |
+| --- | --- | ---: |
+| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
+| `edgar-index-query` | Charged per official SEC EDGAR EFTS index page queried | `$0.010` |
+| `filing-enriched` | Charged per deduplicated, scored corporate signal emitted | `$0.004` |
+
+Example run (2 EFTS index pages + 20 enriched corporate signals): `$0.005 + 2 × $0.010 + 20 × $0.004 = $0.105`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` / `keywords` | string / stringList | `""` / `[]` | Search keyword and OR-matched entity/industry keywords. |
+| `sources` | stringList | `["sec_form_d", "sec_form_8k"]` | Official SEC feeds to query (`sec_form_d`, `sec_form_8k`). |
+| `states` / `industries` | stringList | `[]` | US state (`CA`, `NY`, `TX`) and Form D industry/SIC filters. |
+| `minFundingUsd` / `excludePooledFunds` | integer / boolean | `0` / `false` | Minimum offering floor and operating-startup-only filter. |
+| `lookbackDays` / `maxOutputItems` | integer | `7` / `20` | Calendar lookback (`1`–`90`d) and max ranked signals (`1`–`200`). |
+| `userAgent` / `maxBudgetCents` | string / integer | `""` / `0` | Custom SEC Fair Access `User-Agent` and optional soft budget cap. |
+
+### Exposed MCP Tools & Resources
+
+- **Tools:** `search_us_funding_signals`, `get_funding_radar_brief`, `list_supported_sources`
+- **Resources:** `funding-radar://sources`, `funding-radar://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `FUNDING_RADAR_BRIEF.md`.
 
 ---
 
@@ -169,9 +176,9 @@ python3 -B -m unittest discover -s tests -v
 
 ---
 
-## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
+## Upgrade to Executive RegTech Briefs, CI/CD PR Gates & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) — Automated B2B corporate trigger pipelines, SEC Form D / 8-K / 13F / XBRL briefs, Federal Register deadline alerts, and Apify MCP bridge scripts.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**US Regulatory Intelligence Kit ($49 Solo / $99 Team)**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) — Printable white-label RegTech HTML/PDF dossier ([**Live Preview**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) — press `Cmd/Ctrl+P` to test PDF export), automated SEC Form D/8-K/13F + Federal Register pipelines, and Apify MCP bridge scripts.
+- **Full 10-in-1 Engineering, RegTech, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/us-startup-funding-radar-mcp`)](https://apify.com/devpulse_labs/us-startup-funding-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/us-startup-funding-radar-mcp) · [GitHub Source](https://github.com/allengoldon/us-startup-funding-radar-mcp).
